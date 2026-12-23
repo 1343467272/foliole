@@ -9,6 +9,8 @@
   "settings.category.externalSearch.description": "Escolha pastas para navegar, pesquisar e importar de fora de Foliole.",
   "settings.category.readwiseReader.label": "Leitor Readwise",
   "settings.category.readwiseReader.description": "Sincronize o conteúdo do leitor Readwise, importando-o como tópicos ou adicionando-o à biblioteca de documentos externa.",
+  "settings.category.trilium.label": "Trilium",
+  "settings.category.trilium.description": "Leia as notas da sua instância do Trilium pela ETAPI e importe-as como tópicos.",
   "settings.import.title.sectionAria": "Importar configurações de título",
   "settings.import.title.sectionTitle": "Título importado",
   "settings.import.title.description": "Os tópicos importados mantêm o corpo original inalterado. Isso apenas decide qual valor se tornará o título do tópico.",

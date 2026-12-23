@@ -1,6 +1,7 @@
 export const IMPORT_PROVIDER_DESKTOP_TEXT_FILE = 'desktop_text_file';
+export const IMPORT_PROVIDER_TRILIUM_ETAPI = 'trilium_etapi';
 
-export type ImportProvider = typeof IMPORT_PROVIDER_DESKTOP_TEXT_FILE;
+export type ImportProvider = typeof IMPORT_PROVIDER_DESKTOP_TEXT_FILE | typeof IMPORT_PROVIDER_TRILIUM_ETAPI;
 
 export type ImportSourceKind = 'epub' | 'html' | 'markdown' | 'pdf' | 'text';
 

@@ -2,6 +2,7 @@ import { SettingsPanel } from '../../features/settings/components/SettingsPanel'
 import type { SettingsCategoryId } from '../../features/settings/model/settingsPanelOptions';
 import { loadExternalSourceSettingsFolders } from '../../shared/platform/externalSourceSettingsRepository';
 import { loadRuntimeLibraryPathSettings } from '../../shared/platform/libraryPathsRuntimeRepository';
+import { loadTriliumSettingsFromRuntime } from '../../shared/platform/triliumRuntimeRepository';
 import { requestAppConfirmation } from '../../shared/ui';
 
 import { useKeepPreviewDialog } from './importSourceWorkspaceDialogs';
@@ -9,7 +10,9 @@ import { loadImportSourceWorkspaceSettings } from './importSourceWorkspaceSettin
 import { KeepImportPreviewDialog } from './KeepImportPreviewDialog';
 import { SettingsImportManagementContent } from './SettingsImportManagementContent';
 import { SettingsReadwiseReaderContent } from './SettingsReadwiseReaderContent';
+import { SettingsTriliumContent } from './SettingsTriliumContent';
 import { useImportSourceWorkspaceState } from './useImportSourceWorkspaceState';
+import { useTriliumSetupState } from './useTriliumSetupState';
 
 interface WorkspaceSettingsOverlayContentProps {
   onClose: () => void;
@@ -25,7 +28,8 @@ export async function prewarmWorkspaceSettingsOverlayContent() {
   await Promise.allSettled([
     loadImportSourceWorkspaceSettings(),
     loadRuntimeLibraryPathSettings(),
-    loadExternalSourceSettingsFolders()
+    loadExternalSourceSettingsFolders(),
+    loadTriliumSettingsFromRuntime()
   ]);
 }
 
@@ -53,6 +57,7 @@ export function WorkspaceSettingsOverlayContent({
         readwiseReaderCategoryContent={<ReadwiseReaderCategoryContent importSettings={importSettings} />}
         requestedCategory={requestedCategory}
         requestedRowId={requestedRowId}
+        triliumCategoryContent={<TriliumCategoryContent />}
       />
       {keepPreview.keepPreviewDialog ? (
         <KeepImportPreviewDialog
@@ -112,6 +117,30 @@ function ImportCategoryContent(props: {
       }
       sources={importSettings.sources}
       titleStrategy={importSettings.titleStrategy}
+    />
+  );
+}
+
+function TriliumCategoryContent() {
+  const state = useTriliumSetupState();
+  return (
+    <SettingsTriliumContent
+      hasStoredToken={state.hasStoredToken}
+      importSubtreeNoteId={state.importSubtreeNoteId}
+      isImporting={state.isImporting}
+      isTesting={state.isTesting}
+      lastImport={state.lastImport}
+      lastSyncAt={state.settings?.lastSyncAt ?? null}
+      onImport={() => void state.runImport()}
+      onScopeChange={(scope) => void state.changeScope(scope)}
+      onTest={() => void state.testConnection()}
+      onTokenChange={state.changeToken}
+      onUrlChange={state.changeServerUrl}
+      selectedNoteIds={state.selectedNoteIds}
+      serverUrl={state.serverUrl}
+      status={state.status}
+      token={state.token}
+      validatedAt={state.settings?.validatedAt || null}
     />
   );
 }

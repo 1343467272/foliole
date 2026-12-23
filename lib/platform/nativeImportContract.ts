@@ -1,3 +1,5 @@
+import type { ImportProvider } from '../core/import/contract.js';
+
 import type { NativeImportHighlightPolicy } from './nativeKeepImportContract.js';
 
 export type NativeImportNodeTitleStrategy = 'file_name' | 'heading';
@@ -135,7 +137,7 @@ export interface NativeImportedTextFile {
 
 export interface NativeTextImportResult {
   import_id: string;
-  provider: 'desktop_text_file';
+  provider: ImportProvider;
   source_name: string;
   source_locator: string;
   source_kind: 'epub' | 'html' | 'markdown' | 'pdf' | 'text';

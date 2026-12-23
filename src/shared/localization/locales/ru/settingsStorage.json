@@ -9,6 +9,8 @@
   "settings.category.externalSearch.description": "Выберите папки для просмотра, поиска и импорта из-за пределов Foliole.",
   "settings.category.readwiseReader.label": "Readwise Читатель",
   "settings.category.readwiseReader.description": "Синхронизируйте содержимое Readwise Reader, импортируйте его как темы или добавьте во внешнюю библиотеку документов.",
+  "settings.category.trilium.label": "Trilium",
+  "settings.category.trilium.description": "Читайте заметки из вашего экземпляра Trilium через ETAPI и импортируйте их как темы.",
   "settings.import.title.sectionAria": "Импортировать настройки заголовка",
   "settings.import.title.sectionTitle": "Импортированный заголовок",
   "settings.import.title.description": "Импортированные темы сохраняют исходное тело без изменений. Это только решает, какое значение станет заголовком темы.",

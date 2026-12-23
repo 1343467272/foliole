@@ -69,6 +69,7 @@ export interface SettingsCategoryContentProps {
   pendingLocation: 'assets_dir' | 'inbox' | 'library_home' | 'mirror' | null;
   previewDesktopSettings?: boolean;
   readwiseReaderCategoryContent?: ReactNode;
+  triliumCategoryContent?: ReactNode;
   onHotkeyReset: (commandId: string) => void;
   onHotkeyResetAll: () => void;
   onHotkeyUpdate: (commandId: string, slot: 'primary' | 'secondary', nextLabel: string) => HotkeyUpdateResult;
@@ -144,6 +145,11 @@ function renderFallbackCategory(props: LocalizedSettingsCategoryContentProps) {
   if (props.activeCategory === 'readwise-reader') {
     return props.readwiseReaderCategoryContent ?? (
       <p className="text-sm text-foreground/65">{t('settings.fallback.readwiseReader')}</p>
+    );
+  }
+  if (props.activeCategory === 'trilium') {
+    return props.triliumCategoryContent ?? (
+      <p className="text-sm text-foreground/65">{t('settings.fallback.trilium')}</p>
     );
   }
   if (props.activeCategory === 'review') {

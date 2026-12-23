@@ -9,6 +9,8 @@ export const EN_SETTINGS_STORAGE_TRANSLATIONS = {
   'settings.category.externalSearch.description': 'Choose folders to browse, search, and import from outside Foliole.',
   'settings.category.readwiseReader.label': 'Readwise Reader',
   'settings.category.readwiseReader.description': 'Sync Readwise Reader content, importing it as topics or adding it to the external document library.',
+  'settings.category.trilium.label': 'Trilium',
+  'settings.category.trilium.description': 'Read notes from your Trilium instance over the ETAPI and import them as topics.',
   'settings.import.title.sectionAria': 'Import title settings',
   'settings.import.title.sectionTitle': 'Imported title',
   'settings.import.title.description': 'Imported topics keep the original body unchanged. This only decides which value becomes the topic title.',

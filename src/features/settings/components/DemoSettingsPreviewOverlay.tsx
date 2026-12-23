@@ -11,6 +11,7 @@ export interface DemoSettingsPreviewOverlayProps {
   onClose: () => void;
   onRunSupportCommand?: ((commandId: string) => void) | undefined;
   readwiseReaderCategoryContent?: ReactNode;
+  triliumCategoryContent?: ReactNode;
   requestedCategory: SettingsCategoryId | null;
 }
 
@@ -18,7 +19,8 @@ export function DemoSettingsPreviewOverlay({
   onClose,
   onRunSupportCommand,
   readwiseReaderCategoryContent,
-  requestedCategory
+  requestedCategory,
+  triliumCategoryContent
 }: DemoSettingsPreviewOverlayProps) {
   return (
     <SettingsPanel
@@ -28,6 +30,7 @@ export function DemoSettingsPreviewOverlay({
       previewDesktopSettings
       readwiseReaderCategoryContent={readwiseReaderCategoryContent}
       requestedCategory={requestedCategory}
+      triliumCategoryContent={triliumCategoryContent}
     />
   );
 }

@@ -9,6 +9,8 @@
   "settings.category.externalSearch.description": "選擇要從 Foliole 外部瀏覽、搜尋和匯入的資料夾。",
   "settings.category.readwiseReader.label": "Readwise 讀卡機",
   "settings.category.readwiseReader.description": "同步 Readwise 閱讀器內容，將其作為主題匯入或新增至外部文件庫。",
+  "settings.category.trilium.label": "Trilium",
+  "settings.category.trilium.description": "透過 ETAPI 讀取 Trilium 筆記並匯入為主題。",
   "settings.import.title.sectionAria": "匯入標題設定",
   "settings.import.title.sectionTitle": "導入標題",
   "settings.import.title.description": "導入的主題保持原來的正文不變。這僅決定哪個值成為主題標題。",

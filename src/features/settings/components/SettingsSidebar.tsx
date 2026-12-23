@@ -1,5 +1,6 @@
 import {
   Archive,
+  BookMarked,
   BookOpenText,
   FolderOpen,
   FolderSearch,
@@ -51,7 +52,8 @@ const CATEGORY_ICONS: Record<SettingsCategoryId, LucideIcon> = {
   backups: Archive,
   import: FolderOpen,
   'external-search': FolderSearch,
-  'readwise-reader': BookOpenText
+  'readwise-reader': BookOpenText,
+  trilium: BookMarked
 };
 
 export function SettingsSidebar(props: {

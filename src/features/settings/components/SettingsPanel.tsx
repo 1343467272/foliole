@@ -36,6 +36,7 @@ interface SettingsPanelProps {
   previewDesktopSettings?: boolean;
   onRunSupportCommand?: ((commandId: string) => void) | undefined;
   readwiseReaderCategoryContent?: ReactNode;
+  triliumCategoryContent?: ReactNode;
   requestedCategory?: SettingsCategoryId | null;
   requestedRowId?: string | null;
 }
@@ -122,6 +123,7 @@ type SettingsPanelBodyProps = {
   pendingLocation: 'assets_dir' | 'inbox' | 'library_home' | 'mirror' | null;
   previewDesktopSettings?: boolean;
   readwiseReaderCategoryContent?: ReactNode;
+  triliumCategoryContent?: ReactNode;
   requestedRowId?: string | null;
   setActiveCategory: (category: SettingsCategoryId) => void;
   title: string;
@@ -171,6 +173,7 @@ function createSettingsCategoryProps(
     pendingLocation: props.pendingLocation,
     ...definedProps({ previewDesktopSettings: props.previewDesktopSettings }),
     ...definedProps({ readwiseReaderCategoryContent: props.readwiseReaderCategoryContent }),
+    ...definedProps({ triliumCategoryContent: props.triliumCategoryContent }),
     onEnterPreview: () => setIsPreviewActive(true),
     onSettingsBackdropTransparentChange: setIsBackdropTransparent
   };

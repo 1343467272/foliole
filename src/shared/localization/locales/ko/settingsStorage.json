@@ -9,6 +9,8 @@
   "settings.category.externalSearch.description": "Foliole 외부에서 찾아보고, 검색하고, 가져올 폴더를 선택하세요.",
   "settings.category.readwiseReader.label": "Readwise 리더",
   "settings.category.readwiseReader.description": "Readwise 리더 콘텐츠를 동기화하여 주제로 가져오거나 외부 문서 라이브러리에 추가합니다.",
+  "settings.category.trilium.label": "Trilium",
+  "settings.category.trilium.description": "ETAPI를 통해 Trilium 인스턴스의 노트를 읽고 주제로 가져옵니다.",
   "settings.import.title.sectionAria": "제목 설정 가져오기",
   "settings.import.title.sectionTitle": "가져온 제목",
   "settings.import.title.description": "가져온 주제는 원본 본문을 변경하지 않고 유지합니다. 이는 어떤 값이 주제 제목이 될지 결정합니다.",

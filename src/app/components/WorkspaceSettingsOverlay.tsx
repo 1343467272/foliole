@@ -5,6 +5,7 @@ import type { SettingsCategoryId } from '../../features/settings/model/settingsP
 import { useDemoRuntimeState } from '../../shared/platform/runtime/demoRuntime';
 
 import { SettingsReadwiseReaderContent } from './SettingsReadwiseReaderContent';
+import { SettingsTriliumContent } from './SettingsTriliumContent';
 
 function loadWorkspaceSettingsOverlayContent() {
   return import('./WorkspaceSettingsOverlayContent');
@@ -85,6 +86,7 @@ export function WorkspaceSettingsOverlay({
           onRunSupportCommand={onRunSupportCommand}
           readwiseReaderCategoryContent={<DemoReadwiseReaderSettingsPreview />}
           requestedCategory={requestedCategory}
+          triliumCategoryContent={<DemoTriliumSettingsPreview />}
         />
       </Suspense>
     );
@@ -109,6 +111,28 @@ function DemoReadwiseReaderSettingsPreview() {
       onSave={() => undefined}
       readwiseRootPath={demoImportSettings.readwiseRootPath}
       readwiseSources={demoImportSettings.readwiseSources}
+    />
+  );
+}
+
+function DemoTriliumSettingsPreview() {
+  return (
+    <SettingsTriliumContent
+      hasStoredToken={false}
+      importSubtreeNoteId=""
+      isImporting={false}
+      isTesting={false}
+      lastImport={null}
+      lastSyncAt={null}
+      onImport={() => undefined}
+      onScopeChange={() => undefined}
+      onTest={() => undefined}
+      onTokenChange={() => undefined}
+      onUrlChange={() => undefined}
+      selectedNoteIds={[]}
+      serverUrl="http://localhost:37840"
+      status={null}
+      token=""
     />
   );
 }

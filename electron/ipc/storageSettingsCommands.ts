@@ -2,6 +2,7 @@ import type { BrowserWindow } from 'electron';
 
 import { LIBRARY_PATH_LOCATIONS } from '../../lib/platform/libraryPaths.js';
 import { NATIVE_COMMANDS } from '../../lib/platform/nativeCommands.js';
+import type { NativeTriliumSaveSettingsInput } from '../../lib/platform/nativeTriliumContract.js';
 import { loadBackupSettings, saveBackupSettings } from '../database/backupSettings.js';
 import {
   activateReadwiseOnThisHost,
@@ -24,6 +25,7 @@ import {
 } from '../import/importManagerSettings.js';
 import { refreshKeepImportMonitorFromSettings } from '../import/keepImportMonitor.js';
 import { refreshManagedInboxMonitorFromSettings } from '../import/managedInboxMonitor.js';
+import { loadTriliumSettings, saveTriliumSettings } from '../import/trilium/triliumSettings.js';
 import { exportCurrentArticleMirror } from '../mirror/exportCurrentArticleMirror.js';
 import { rebuildMirrorAttachmentLinks } from '../mirror/rebuildAttachmentLinks.js';
 import { rebuildMirrorOutput } from '../mirror/rebuildMirrorOutput.js';
@@ -96,6 +98,7 @@ async function handleLibraryPathUpdateCommand(args: Record<string, unknown>) {
 
 async function handleAppSettingsCommand(command: string, args: Record<string, unknown>) {
   if (command === NATIVE_COMMANDS.loadImportManagerSettings) return loadImportManagerSettings();
+  if (command === NATIVE_COMMANDS.loadTriliumSettings) return loadTriliumSettings();
   if (command === NATIVE_COMMANDS.loadAppSettingsState) return loadAppSettingsState();
   if (command === NATIVE_COMMANDS.loadSystemEntryDisplayNames) return loadSystemEntryDisplayNames();
   if (command === NATIVE_COMMANDS.saveSystemEntryDisplayNames)
@@ -151,6 +154,14 @@ export async function handleSettingsStorageCommand(
   if (command === NATIVE_COMMANDS.loadBackupSettings) return loadBackupSettings();
   const sourceDispositionResult = handleSourceDispositionCommand(command, window);
   if (sourceDispositionResult !== undefined) return sourceDispositionResult;
+  return handleTailSettingsStorageCommand(command, args, window);
+}
+
+async function handleTailSettingsStorageCommand(
+  command: string,
+  args: Record<string, unknown>,
+  window: BrowserWindow | null
+) {
   if (command === NATIVE_COMMANDS.rebuildMirrorOutput) return rebuildMirrorOutput();
   if (command === NATIVE_COMMANDS.rebuildMirrorAttachmentLinks)
     return rebuildMirrorAttachmentLinks();
@@ -165,6 +176,9 @@ export async function handleSettingsStorageCommand(
     const result = saveImportManagerSettings(readSettingsObject(args.settings));
     await refreshKeepImportMonitorFromSettings();
     return result;
+  }
+  if (command === NATIVE_COMMANDS.saveTriliumSettings) {
+    return saveTriliumSettings(readSettingsObject(args.settings) as unknown as NativeTriliumSaveSettingsInput);
   }
   if (command === NATIVE_COMMANDS.loadReviewSchedulerSettings) return loadReviewSchedulerSettings();
   if (command === NATIVE_COMMANDS.saveReviewSchedulerSettings)

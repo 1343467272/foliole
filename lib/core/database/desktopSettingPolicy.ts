@@ -10,6 +10,7 @@ const USER_SPACE_KEYS = new Set([
   'library_path_settings',
   'readwise_active_host',
   'review_scheduler_settings',
+  'trilium_settings',
   'system_entry_display_names'
 ]);
 const SESSION_RESUME_KEYS = new Set(['readwise_book_epub_picker_state', 'window_state']);

@@ -9,6 +9,8 @@
   "settings.category.externalSearch.description": "Foliole の外部から参照、検索、インポートするフォルダーを選択します。",
   "settings.category.readwiseReader.label": "Readwise リーダー",
   "settings.category.readwiseReader.description": "Readwise リーダーのコンテンツを同期し、トピックとしてインポートするか、外部ドキュメント ライブラリに追加します。",
+  "settings.category.trilium.label": "Trilium",
+  "settings.category.trilium.description": "ETAPI を使用して Trilium インスタンスのノートを読み取り、トピックとしてインポートします。",
   "settings.import.title.sectionAria": "タイトル設定のインポート",
   "settings.import.title.sectionTitle": "インポートされたタイトル",
   "settings.import.title.description": "インポートされたトピックでは、元の本文は変更されません。これは、どの値がトピックのタイトルになるかを決定するだけです。",

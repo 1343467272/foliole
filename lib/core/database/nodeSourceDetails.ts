@@ -25,7 +25,7 @@ interface ImportRunRow extends DatabaseRow {
   id: string;
   imported_at: string;
   node_id: string | null;
-  provider: 'desktop_text_file';
+  provider: 'desktop_text_file' | 'trilium_etapi';
   result_status: 'degraded' | 'failed' | 'imported';
   source_fingerprint: string;
   source_kind: 'epub' | 'html' | 'markdown' | 'pdf' | 'text';

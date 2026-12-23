@@ -16,6 +16,7 @@ import {
 } from '../import/readwiseImportCleanup.js';
 import { cancelReadwiseReaderImport, runReadwiseReaderImport } from '../import/readwiseReaderImportRun.js';
 import { previewReadwiseReaderImport } from '../import/readwiseSyncPreview.js';
+import { listTriliumNotes, previewTriliumImport, runTriliumImport, testTriliumConnection } from '../import/trilium/triliumImport.js';
 import {
   persistSecurityScopedBookmark,
   shouldRequestSecurityScopedBookmarks
@@ -55,6 +56,12 @@ function resolveTargetWindow(context?: InvokeContext) {
 
 function notifyIfReadwiseReaderImportChanged(result: Awaited<ReturnType<typeof runReadwiseReaderImport>>) {
   if (result.status === 'completed' && (result.imported_count ?? 0) > 0) {
+    notifyWorkspaceContentChanged();
+  }
+}
+
+function notifyIfTriliumImportChanged(result: Awaited<ReturnType<typeof runTriliumImport>>) {
+  if (result.importedCount > 0) {
     notifyWorkspaceContentChanged();
   }
 }
@@ -102,6 +109,10 @@ export async function handleImportCommand(request: InvokeRequest, context?: Invo
   if (readwiseResult !== undefined) {
     return readwiseResult;
   }
+  const triliumResult = await handleTriliumImportCommand(request, args);
+  if (triliumResult !== undefined) {
+    return triliumResult;
+  }
   const textImportResult = await handleTextImportCommand(request, args, context);
   if (textImportResult !== undefined) {
     return textImportResult;
@@ -120,6 +131,24 @@ export async function handleImportCommand(request: InvokeRequest, context?: Invo
   }
   if (request.command === NATIVE_COMMANDS.selectImportDirectory) {
     return selectImportDirectory(args, context);
+  }
+  return undefined;
+}
+
+async function handleTriliumImportCommand(request: InvokeRequest, args: Record<string, unknown>) {
+  if (request.command === NATIVE_COMMANDS.testTriliumConnection) {
+    return testTriliumConnection(args.settings === undefined ? undefined : { settings: args.settings as never });
+  }
+  if (request.command === NATIVE_COMMANDS.previewTriliumImport) {
+    return previewTriliumImport();
+  }
+  if (request.command === NATIVE_COMMANDS.listTriliumNotes) {
+    return listTriliumNotes();
+  }
+  if (request.command === NATIVE_COMMANDS.runTriliumImport) {
+    const result = await runTriliumImport();
+    notifyIfTriliumImportChanged(result);
+    return result;
   }
   return undefined;
 }

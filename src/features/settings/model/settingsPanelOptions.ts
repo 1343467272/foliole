@@ -21,6 +21,7 @@ export type SettingsCategoryId =
   | 'library'
   | 'import'
   | 'readwise-reader'
+  | 'trilium'
   | 'review'
   | 'hotkeys';
 
@@ -48,7 +49,8 @@ const SETTINGS_CATEGORY_DEFINITIONS: Array<{
   { id: 'backups', labelKey: 'settings.category.backups.label', descriptionKey: 'settings.category.backups.description' },
   { id: 'import', labelKey: 'settings.category.import.label', descriptionKey: 'settings.category.import.description' },
   { id: 'external-search', labelKey: 'settings.category.externalSearch.label', descriptionKey: 'settings.category.externalSearch.description' },
-  { id: 'readwise-reader', labelKey: 'settings.category.readwiseReader.label', descriptionKey: 'settings.category.readwiseReader.description' }
+  { id: 'readwise-reader', labelKey: 'settings.category.readwiseReader.label', descriptionKey: 'settings.category.readwiseReader.description' },
+  { id: 'trilium', labelKey: 'settings.category.trilium.label', descriptionKey: 'settings.category.trilium.description' }
 ];
 
 export type SettingsCategoryOption = { description: string; id: SettingsCategoryId; label: string };
@@ -76,7 +78,7 @@ const SETTINGS_CATEGORY_GROUP_DEFINITIONS: Array<{ categoryIds: SettingsCategory
   },
   {
     labelKey: 'settings.group.sources',
-    categoryIds: ['import', 'external-search', 'readwise-reader']
+    categoryIds: ['import', 'external-search', 'readwise-reader', 'trilium']
   }
 ];
 
